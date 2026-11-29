@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carewell | Book a visit</title>
+
+    <link rel="stylesheet" href="../style/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-plus"></i></span>
+            <span>Carewell</span>
+        </div>
+
+        <p class="sidebar-label">PATIENT PORTAL</p>
+
+        <nav class="sidebar-nav">
+            <a href="patientPortal.html" class="nav-link">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span>My reservations</span>
+            </a>
+
+            <a href="booking.html" class="nav-link active">
+                <i class="fa-solid fa-plus"></i>
+                <span>Book a visit</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="clinic-info">
+                <h4>Carewell Clinic</h4>
+                <p>Mon-Fri · 08:00-18:00</p>
+            </div>
+
+            <a href="#" class="sign-out" id="signOutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Sign out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="slash">/</span>
+                <span>Patient</span>
+            </div>
+
+            <div class="topbar-user">
+                <div>
+                    <h4>Olivia Martin</h4>
+                    <p>Patient · #PT-1024</p>
+                </div>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </header>
+
+        <section class="page-container">
+
+            <div class="page-heading">
+                <h1>Book a visit</h1>
+                <p>Find the right specialist and a time that works for you.</p>
+            </div>
+
+            <div class="steps-container">
+
+                <div class="step active" id="step1">
+                    <span>1</span>
+                    Choose a doctor
+                </div>
+
+                <div class="step active" id="step2">
+                    <span>2</span>
+                    Select date & time
+                </div>
+
+                <div class="step" id="step3">
+                    <span>3</span>
+                    Confirm reservation
+                </div>
+            </div>
+
+            <div class="booking-layout">
+
+                <section class="booking-card appointment-card">
+
+                    <h2>Appointment details</h2>
+
+                    <div class="form-group">
+                        <label for="doctor">Doctor</label>
+
+                        <select id="doctor">
+
+                            <option value="sarah">
+                                Dr. Sarah Wilson · Cardiology
+                            </option>
+
+                            <option value="james">
+                                Dr. James Miller · Dermatology
+                            </option>
+
+                            <option value="emily">
+                                Dr. Emily Clark · Pediatrics
+                            </option>
+
+                            <option value="david">
+                                Dr. David Brown · Neurology
+                            </option>
+                        </select>
+
+                        <p class="working-hours" id="workingHours">
+                            Working hours: Mon-Fri, 09:00-16:00 · 30-minute visits
+                        </p>
+                    </div>
+
+                    <div class="calendar-section">
+
+                        <div class="section-label">
+                            <h3>Select a date</h3>
+
+                            <div class="month-navigation">
+                                <span id="monthLabel">July 2025</span>
+
+                                <button id="prevWeek" type="button"
+                                        aria-label="Previous week">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+
+                                <button id="nextWeek" type="button"
+                                        aria-label="Next week">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="date-grid" id="dateGrid">
+                        </div>
+                    </div>
+
+                    <div class="time-section">
+
+                        <div class="section-label">
+                            <h3>Available times</h3>
+                            <span class="local-time">All times are local</span>
+                        </div>
+
+                        <div class="time-grid" id="timeGrid">
+                        </div>
+
+                        <p class="booking-note">
+                            Booked times are unavailable. Only free slots
+                            within working hours can be selected.
+                        </p>
+                    </div>
+                </section>
+
+                <aside class="summary-column">
+                    <section class="booking-card reservation-card">
+
+                        <h2>Your reservation</h2>
+
+                        <div class="doctor-profile">
+                            <img id="doctorImage"
+                                 src="https://randomuser.me/api/portraits/women/44.jpg"
+                                 alt="Doctor">
+
+                            <div>
+                                <h3 id="doctorName">Dr. Sarah Wilson</h3>
+                                <p id="doctorSpecialty">
+                                    Cardiology · 12 years experience
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="reservation-details">
+
+                            <div class="detail-row">
+                                <span>Patient</span>
+                                <strong>Olivia Martin</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>Date</span>
+                                <strong id="selectedDateText">
+                                    Monday, 21 July 2025
+                                </strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>Time</span>
+                                <strong id="selectedTimeText">
+                                    11:00 – 11:30
+                                </strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>Location</span>
+                                <strong>Carewell Clinic</strong>
+                            </div>
+
+                            <div class="detail-row cost-row">
+                                <span>Cost</span>
+                                <strong id="doctorPrice">100$</strong>
+                            </div>
+                        </div>
+
+                        <button class="confirm-btn" id="confirmBtn">
+                            Confirm reservation
+                        </button>
+
+                        <p class="confirmation-note">
+                            You'll receive a reservation confirmation.
+                        </p>
+                    </section>
+
+                    <section class="help-card">
+
+                        <h3>Need a different time?</h3>
+
+                        <p>
+                            Choose another day to see more available
+                            appointments with this doctor.
+                        </p>
+                    </section>
+                </aside>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="modal-overlay" id="confirmationModal">
+
+    <div class="modal">
+
+        <div class="modal-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h2>Reservation confirmed!</h2>
+
+        <p id="confirmationMessage">
+            Your appointment has been confirmed.
+        </p>
+
+        <button class="confirm-btn" id="closeModalBtn">
+            Done
+        </button>
+    </div>
+</div>
+
+<script src="/js/booking.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal | Carewell</title>
+    <link rel="stylesheet" href="../css/PatientPortal.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+<div class="portal-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <span>Carewell</span>
+        </div>
+
+        <div class="sidebar-label">PATIENT PORTAL</div>
+
+        <nav class="sidebar-nav">
+            <a href="#reservations" class="nav-link active">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span>My reservations</span>
+            </a>
+
+            <a href="#" class="nav-link" id="sidebarBookBtn">
+                <i class="fa-solid fa-plus"></i>
+                <span>Book a visit</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="clinic-mini">
+                <strong>Carewell Clinic</strong>
+                <span>Mon - Fri · 08:00–18:00</span>
+            </div>
+
+            <a href="#" class="sign-out" id="signOutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sign out</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                Workspace <span>/</span> Patient
+            </div>
+
+            <div class="topbar-user">
+                <strong>Olivia Martin</strong>
+                <span>Patient · #PT-1024</span>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </header>
+
+        <section class="page-content" id="reservations">
+            <div class="welcome-section">
+
+                <div>
+                    <h1>Hello, Olivia</h1>
+                    <p>Your care, all in one place.</p>
+                </div>
+
+                <button class="primary-btn book-btn" id="bookVisitBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Book a visit
+                </button>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="left-column">
+
+                    <section class="card next-reservation">
+
+                        <div class="card-heading">
+                            <h2>Your next reservation</h2>
+                            <span class="status-badge">Confirmed</span>
+                        </div>
+
+                        <div class="doctor-info">
+
+                            <img
+                                src="https://randomuser.me/api/portraits/women/44.jpg"
+                                alt="Dr. Sarah Wilson"
+                                class="doctor-avatar">
+
+                            <div>
+                                <h3>Dr. Sarah Wilson</h3>
+                                <p>Cardiology · Carewell Clinic</p>
+                            </div>
+                        </div>
+
+                        <div class="reservation-details">
+
+                            <div class="reservation-date">
+                                <span class="date-label">MONDAY, 21 JULY 2025</span>
+
+                                <div class="reservation-summary">
+                                    <strong>09:00 – 09:30</strong>
+                                    <span class="dot"></span>
+                                    <span>Follow-up</span>
+                                    <span class="dot"></span>
+                                    <strong>100$</strong>
+                                </div>
+                            </div>
+
+                            <span class="reservation-id">#RS-1284</span>
+                        </div>
+                    </section>
+
+                    <section class="card history-card">
+                        <div class="card-heading history-heading">
+                            
+                            <div>
+                                <h2>Reservation history</h2>
+                                <p>Your reservations only</p>
+                            </div>
+                        </div>
+
+                        <div class="history-list">
+                            <div class="history-row history-header">
+                                <span>Date</span>
+                                <span>Doctor</span>
+                                <span>Price</span>
+                                <span>Status</span>
+                            </div>
+
+                            <div class="history-row">
+                                <span class="history-date">12 Jun 2025 · 10:00</span>
+                                <span>Dr. Sarah Wilson</span>
+                                <span>100$</span>
+                                <span class="completed">Completed</span>
+                            </div>
+
+                            <div class="history-row">
+                                <span class="history-date">15 May 2025 · 09:30</span>
+                                <span>Dr. Sarah Wilson</span>
+                                <span>100$</span>
+                                <span class="completed">Completed</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="clinic-card">
+
+                        <h2>Carewell Clinic</h2>
+
+                        <div class="clinic-hours">
+                            <span>Monday – Friday 08:00–18:00</span>
+                            <span class="dot"></span>
+                            <span>Saturday 09:00–13:00</span>
+                            <span class="dot"></span>
+                            <span>Sunday Closed</span>
+                        </div>
+
+                        <p>Please arrive 10 minutes before your appointment.</p>
+                    </section>
+                </div>
+
+                <div class="right-column">
+
+                    <section class="card profile-card">
+                        <div class="profile-header">
+
+                            <img
+                                src="https://randomuser.me/api/portraits/women/68.jpg"
+                                alt="Olivia Martin"
+                                class="patient-avatar">
+
+                            <div>
+                                <h3>Olivia Martin</h3>
+                                <p>Patient · #PT-1024</p>
+                            </div>
+                        </div>
+
+                        <h2 class="profile-section-title">My details</h2>
+
+                        <div class="profile-details">
+
+                            <div class="detail-row">
+                                <span>Birth date</span>
+                                <strong>14 May 1994</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>Age</span>
+                                <strong>31 years</strong>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>Joined clinic</span>
+                                <strong>12 Feb 2024</strong>
+                            </div>
+                        </div>
+
+                        <p class="profile-note">
+                            Need to update your details?
+                            Please contact the clinic reception.
+                        </p>
+                    </section>
+
+                    <section class="card preparation-card">
+
+                        <h2>A little preparation helps</h2>
+
+                        <p>
+                            Bring your ID, any recent test results,
+                            and a list of medications you take.
+                        </p>
+
+                        <div class="preparation-subsection">
+
+                            <strong>Can't make your visit?</strong>
+
+                            <p>
+                                Contact reception to reschedule
+                                or cancel your reservation.
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Book a visit</h2>
+
+            <button class="close-modal" id="closeModalBtn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="modal-description">
+            Fill in the details to request a new appointment.
+        </p>
+
+        <form id="bookingForm">
+
+            <div class="form-group">
+                <label for="doctor">Doctor</label>
+
+                <select id="doctor" required>
+                    <option value="">Select a doctor</option>
+                    <option value="Dr. Sarah Wilson">Dr. Sarah Wilson</option>
+                    <option value="Dr. James Miller">Dr. James Miller</option>
+                    <option value="Dr. Emily Davis">Dr. Emily Davis</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="visitDate">Date</label>
+                <input type="date" id="visitDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="visitTime">Time</label>
+                <input type="time" id="visitTime" required>
+            </div>
+
+            <div class="form-group">
+                <label for="visitType">Visit type</label>
+
+                <select id="visitType" required>
+                    <option value="">Select visit type</option>
+                    <option value="Consultation">Consultation</option>
+                    <option value="Follow-up">Follow-up</option>
+                </select>
+            </div>
+
+            <button type="submit" class="primary-btn modal-submit">
+                Submit request
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="/js/PatientPortal.js"></script>
+
+</body>
+</html>

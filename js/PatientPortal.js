@@ -1,0 +1,82 @@
+const bookingModal = document.getElementById("bookingModal");
+const bookVisitBtn =document.getElementById("bookVisitBtn");
+const sidebarBookBtn = document.getElementById("sidebarBookBtn");
+const closeModalBtn = document.getElementById("closeModalBtn");
+const bookingForm = document.getElementById("bookingForm");
+
+function closeBookingModal(){
+    bookingModal.classList.remove("show");
+}
+
+bookVisitBtn.addEventListenerq("click", openBookingModal);
+
+sidebarBookBtn.addEventListener("click", function(event) {
+    event.preventDefault();
+    openBookingModal();
+});
+
+closeModalBtn.addEventListener("click", function(event) {
+    if(event.target === bookingModal){
+        closeBookingModal();
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if(event.key === "Escape"){
+        closeBookingModal();
+    }
+});
+
+bookingForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const doctor = document.getElementById("doctor").value;
+    const date = document.getElementById("visitDate").value;
+    const time = document.getElementById("visitTime").value;
+    const visitType =document.getElementById("visitType").value;
+
+    if(!doctor || !date || !time || !visitType){
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    alert(
+        "Your visit request has been submitted!\n\n" +
+        "Doctor: " + doctor + "\n" +
+        "Date: " + date + "\n" +
+        "Time: " + time + "\n" +
+        "Visit type: " + visitType
+    );
+
+    bookingForm.reset();
+    closeBookingModal();
+});
+
+const sidebar = document.querySelector(".sidebar");
+const menuToggle = document.getElementById("menuToggle");
+
+menuToggle.addEventListener("click", function(){
+    sidebar.classList.toggle("open");
+});
+
+document.addEventListener("click", function (event) {
+    if(
+        sidebar.classList.contains("open") &&
+        !sidebar.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ){
+        sidebar.classList.remove("open");
+    }
+});
+
+const signOutBtn = document.getElementById("signOutBtn");
+
+signOutBtn.addEventListener("click", function (event) {
+    event.preventDefault();
+    const confirmSignOut = confirm("Are you sure you want to sign out?");
+
+    if (confirmSignOut) {
+        alert("Sign out functionality will be connected later.");
+    }
+});

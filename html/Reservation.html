@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations | Carewell</title>
+
+    <link rel="stylesheet" href="../css/Reservation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <span class="brand-icon">
+                <i class="fa-solid fa-plus"></i>
+            </span>
+
+            <span>Carewell</span>
+        </div>
+
+        <p class="sidebar-label">CLINIC MANAGEMENT</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html">
+                <i class="fa-solid fa-border-all"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="doctors.html">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Doctors</span>
+            </a>
+
+            <a href="patients.html">
+                <i class="fa-solid fa-users"></i>
+                <span>Patients</span>
+            </a>
+
+            <a href="reservations.html" class="active">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Reservations</span>
+            </a>
+
+            <a href="clinic.html">
+                <i class="fa-regular fa-circle-info"></i>
+                <span>Clinic information</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="clinic-info">
+                <strong>Carewell Clinic</strong>
+                <small>Mon-Fri · 08:00-18:00</small>
+            </div>
+
+            <a href="#" id="signOutBtn" class="sign-out">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Sign out</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span> Admin
+            </div>
+
+            <div class="admin-profile">
+                <strong>Alex Morgan</strong>
+                <small>Administrator</small>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Reservations</h1>
+
+                    <p>
+                        View and manage appointments across your clinic.
+                    </p>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <h2>
+                    Reservations
+                    <span class="separator">·</span>
+                    <span id="reservationCount">1,284</span>
+                </h2>
+
+                <button class="primary-btn" id="createReservationBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Create reservation
+                </button>
+            </div>
+
+            <section class="filters-card">
+                <div class="filter-field">
+                    <label for="doctorFilter">Doctor</label>
+                    <select id="doctorFilter">
+                        <option value="">All doctors</option>
+                        <option value="Dr. Sarah Wilson">Dr. Sarah Wilson</option>
+                        <option value="Dr. James Carter">Dr. James Carter</option>
+                        <option value="Dr. Emily Chen">Dr. Emily Chen</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="patientFilter">Patient</label>
+                    <select id="patientFilter">
+                        <option value="">All patients</option>
+                        <option value="Olivia Martin">Olivia Martin</option>
+                        <option value="Noah Anderson">Noah Anderson</option>
+                        <option value="Emma Thompson">Emma Thompson</option>
+                        <option value="Liam Robinson">Liam Robinson</option>
+                        <option value="Sophia Patel">Sophia Patel</option>
+                        <option value="William Scott">William Scott</option>
+                    </select>
+                </div>
+
+                <div class="filter-field date-filter">
+                    <label>Date from</label>
+                    <input type="date" id="dateFrom">
+                </div>
+
+                <div class="filter-field date-filter">
+                    <label>Date to</label>
+                    <input type="date" id="dateTo">
+                </div>
+
+                <div class="filter-actions">
+                    <button class="primary-btn" id="applyFiltersBtn">
+                        Apply filters
+                    </button>
+
+                    <button class="reset-btn" id="resetFiltersBtn">
+                        Reset
+                    </button>
+                </div>
+            </section>
+
+            <section class="table-card">
+                <div class="table-scroll">
+                    <table class="reservations-table">
+                        <thead>
+                            <tr>
+                                <th>Reservation</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date &amp; time from &amp; time to</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                                <th>Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservationsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+
+                    <p id="paginationInfo">
+                        Showing 1-6 of 32 matching reservations
+                    </p>
+
+                    <div class="pagination-buttons">
+                        <button id="previousBtn" class="pagination-btn">
+                            Previous
+                        </button>
+
+                        <button id="nextBtn" class="pagination-btn">
+                            Next <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="reservationModal">
+        <div class="modal">
+            <div class="modal-header">
+
+                <h2 id="modalTitle">Reservation details</h2>
+
+                <button class="modal-close" id="modalClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="reservationForm">
+                <div class="modal-body">
+                    <div class="form-field">
+                        <label for="modalPatient">Patient</label>
+                        <input
+                            type="text"
+                            id="modalPatient"
+                            required
+                            placeholder="Patient name"
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="modalDoctor">Doctor</label>
+                        <select id="modalDoctor" required>
+                            <option value="Dr. Sarah Wilson">Dr. Sarah Wilson</option>
+                            <option value="Dr. James Carter">Dr. James Carter</option>
+                            <option value="Dr. Emily Chen">Dr. Emily Chen</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="modalDate">Date</label>
+                        <input type="date" id="modalDate" required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-field">
+                            <label for="modalStart">Start time</label>
+                            <input type="time" id="modalStart" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="modalEnd">End time</label>
+                            <input type="time" id="modalEnd" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+
+                            <label for="modalStatus">Status</label>
+
+                            <select id="modalStatus">
+                                <option>Confirmed</option>
+                                <option>Checked in</option>
+                                <option>Completed</option>
+                                <option>Cancelled</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="modalCost">Cost</label>
+                            <input type="number" id="modalCost" min="0" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="reset-btn" id="modalCancel">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Save reservation
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal confirm-modal">
+            <div class="modal-header">
+                <h2>Cancel reservation</h2>
+
+                <button class="modal-close" id="confirmClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p>
+                    Are you sure you want to cancel this reservation?
+                </p>
+
+                <p class="modal-warning">
+                    This action will change the reservation status to Cancelled.
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="reset-btn" id="keepReservationBtn">
+                    Keep reservation
+                </button>
+
+                <button class="danger-btn" id="confirmCancelBtn">
+                    Cancel reservation
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal">
+            <div class="modal-header">
+
+                <h2>Reservation details</h2>
+
+                <button class="modal-close" id="viewModalClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body" id="viewModalBody">
+            </div>
+
+            <div class="modal-footer">
+                <button class="primary-btn" id="viewModalDone">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/Reservation.js"></script>
+
+</body>
+</html>
