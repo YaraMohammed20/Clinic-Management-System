@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Overview | Carewell</title>
+    <link rel="stylesheet" href="../../style/admin/admin_overview.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="admin_overview.html">
+                <span class="brand-icon">+</span>
+                <strong>Carewell</strong>
+            </a>
+
+            <p class="side-label">CLINIC MANAGEMENT</p>
+
+            <nav class="side-nav">
+                <a class="active" href="admin_overview.html"><span>▦</span>Overview</a>
+                <a href="#"><span>♧</span>Doctors</a>
+                <a href="#"><span>♙</span>Patients</a>
+                <a href="admin_reservation.html"><span>▣</span>Reservations</a>
+                <a href="#"><span>ⓘ</span>Clinic information</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <strong>Carewell Clinic</strong>
+                <small>Mon–Fri · 08:00–18:00</small>
+                <a href="../staff_login.html" class="sign-out">⇥ &nbsp; Sign out</a>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="breadcrumb">Workspace / Admin</div>
+                <div class="profile">
+                    <strong>Alex Morgan</strong>
+                    <small>Administrator</small>
+                </div>
+            </header>
+
+            <section class="page-content">
+                <div class="welcome-row">
+                    <div>
+                        <h1>Good morning, Alex</h1>
+                        <p>Here's what's happening at Carewell Clinic today.</p>
+                    </div>
+                    <a class="primary-button" href="admin_reservation.html">
+                        + Create reservation
+                    </a>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span>Today's reservations</span>
+                        <strong id="reservationCount">24</strong>
+                        <small>6 completed · 18 upcoming</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Doctors</span>
+                        <strong>12</strong>
+                        <small>8 available today</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Patients</span>
+                        <strong>248</strong>
+                        <small>&nbsp;</small>
+                    </article>
+                </div>
+
+                <section class="reservations-section">
+                    <h2>Reservations:</h2>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Patient</th>
+                                    <th>Doctor</th>
+                                    <th>Visit type</th>
+                                    <th>Cost</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reservationsTable">
+                                <tr>
+                                    <td>09:00 – 09:30</td>
+                                    <td>Olivia Martin</td>
+                                    <td>Dr. Sarah Wilson</td>
+                                    <td>Follow-up</td>
+                                    <td>100$</td>
+                                    <td><span class="status">Confirmed</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>09:30 – 10:00</td>
+                                    <td>Noah Anderson</td>
+                                    <td>Dr. James Carter</td>
+                                    <td>Consultation</td>
+                                    <td>100$</td>
+                                    <td><span class="status checked">Checked in</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>10:00 – 10:30</td>
+                                    <td>Emma Thompson</td>
+                                    <td>Dr. Emily Chen</td>
+                                    <td>Consultation</td>
+                                    <td>100$</td>
+                                    <td><span class="status">Confirmed</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>10:30 – 11:00</td>
+                                    <td>Sophia Patel</td>
+                                    <td>Dr. Sarah Wilson</td>
+                                    <td>Follow-up</td>
+                                    <td>100$</td>
+                                    <td><span class="status">Confirmed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <div class="clinic-notice">
+                    <span class="notice-icon">ⓘ</span>
+                    <div>
+                        <strong>Carewell Clinic is open today</strong>
+                        <small>08:00–18:00 · 8 doctors on duty</small>
+                    </div>
+                    <a href="#">Clinic information →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../../js/admin/admin_overview.js"></script>
+</body>
+</html>
