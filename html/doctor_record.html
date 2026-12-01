@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carewell · Doctor record</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style/doctor_record.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand"><i>+</i>Carewell</div>
+        <div class="nav-label">CLINIC MANAGEMENT</div>
+        <nav class="nav">
+          <a href="#">Overview</a>
+          <a class="active" href="#">Doctors</a>
+          <a href="#">Patients</a>
+          <a href="#">Reservations</a>
+          <a href="#">Clinic information</a>
+        </nav>
+        <div class="side-foot">
+          <b>Carewell Clinic</b>
+          Mon–Fri · 08:00–18:00
+          <button class="signout" id="signout">Sign out</button>
+        </div>
+      </aside>
+
+      <header class="topbar">
+        <span>Workspace / Admin</span>
+        <div class="who">Alex Morgan<small>Administrator</small></div>
+      </header>
+
+      <main>
+        <h1>Doctor record</h1>
+        <p class="sub" style="margin: 0">
+          Doctors / <span id="crumb">Dr. Sarah Wilson</span> / Edit details
+        </p>
+
+        <form id="doctor-form">
+          <div class="actions">
+            <a class="btn" href="#" style="text-decoration: none">← Back to doctors</a>
+            <button class="btn primary" type="submit">Save changes</button>
+          </div>
+
+          <div class="form-layout">
+            <section class="card">
+              <h2>Personal information</h2>
+              <p class="hint">Keep doctor details accurate and up to date.</p>
+
+              <div class="photo">
+                <div class="avatar" id="avatar" style="width: 44px; height: 44px">SW</div>
+                <div>
+                  <label class="btn" for="photo" style="display: inline-block">Change photo</label>
+                  <input id="photo" name="photo" type="file" accept="image/jpeg,image/png" hidden />
+                  <small>JPG or PNG · Up to 5 MB</small>
+                </div>
+              </div>
+
+              <label class="field">Full name
+                <input name="name" required />
+              </label>
+
+              <div class="grid2">
+                <label class="field">Birth date
+                  <input name="birth" type="date" />
+                </label>
+                <label class="field">Age · calculated
+                  <input name="age" readonly />
+                </label>
+                <label class="field">Clinic joining date
+                  <input name="joined" type="date" />
+                </label>
+                <label class="field">Experience years
+                  <input name="years" type="number" min="0" />
+                </label>
+              </div>
+
+              <label class="field">Field of study
+                <select name="field">
+                  <option>Cardiology</option>
+                  <option>Dermatology</option>
+                  <option>Neurology</option>
+                  <option>Pediatrics</option>
+                  <option>Orthopedics</option>
+                </select>
+              </label>
+
+              <label class="field" style="max-width: 240px">Cost ($)
+                <input name="cost" type="number" min="0" />
+              </label>
+            </section>
+
+            <div>
+              <section class="card">
+                <h2>Doctor details</h2>
+                <div class="side-label">Doctor ID</div>
+                <b>#DR-001</b>
+                <div class="side-label">About</div>
+                <div class="about-box">
+                  Board-certified cardiologist focused on preventive heart health and
+                  compassionate, personalized care.
+                </div>
+                <div class="side-label" style="margin-top: 0">Working hours</div>
+                <b>Mon–Fri · 09:00–16:00</b>
+              </section>
+
+              <section class="card" style="margin-top: 16px">
+                <h2>Delete doctor</h2>
+                <p class="hint">
+                  Remove this doctor from the directory. Review upcoming reservations
+                  before deleting.
+                </p>
+                <button type="button" class="btn danger" id="delete" style="margin-top: 12px">
+                  Delete doctor…
+                </button>
+              </section>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="../js/doctor_record.js"></script>
+  </body>
+</html>
