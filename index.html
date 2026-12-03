@@ -1,33 +1,222 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carewell | Clinic Management</title>
 
-    <link rel="stylesheet" href="./css/style.css">
+    <title>Carewell | Your Health, Our Priority</title>
+
+    <link rel="stylesheet" href="./style/index.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Carewell Clinic Management</h1>
+    <!-- Navbar -->
+    <header class="header">
+        <nav class="navbar">
 
-        <nav>
-            <a href="./html/information.html">Clinic Information</a>
-            <a href="./html/staff_login.html">Staff Login</a>
-            <a href="./html/patient_login.html">Patient Login</a>
-            <a href="./html/patien_register.html">Patient Create Account</a>
+            <a href="index.html" class="logo">Carewell<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="./html/patient_login.html" class="login-btn">Login</a>
+                <a href="./html/patien_register.html" class="register-btn">Register</a>
+            </div>
+
         </nav>
     </header>
 
-    <main>
-        <h2>Welcome to Carewell Clinic</h2>
-        <p>Manage your clinic services and access your account.</p>
-    </main>
 
-    <script src="./js/script.js"></script>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-label">WELCOME TO CAREWELL CLINIC</span>
+
+            <h1>
+                Your Health Is Our
+                <span>Priority.</span>
+            </h1>
+
+            <p>
+                Experience quality healthcare with professional doctors,
+                personalized attention, and convenient medical services.
+                Your journey to better health starts here.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="./html/patient_login.html" class="primary-btn">
+                    Book an Appointment
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Learn More
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=900"
+                alt="Healthcare professionals">
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
+                alt="Medical consultation">
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-label">ABOUT CAREWELL</span>
+
+            <h2>Caring for You, Every Step of the Way</h2>
+
+            <p>
+                At Carewell Clinic, we believe that everyone deserves
+                accessible and reliable healthcare.
+            </p>
+
+            <p>
+                Our goal is to provide a comfortable healthcare experience
+                through professional medical services and patient-centered care.
+            </p>
+
+            <a href="#contact" class="primary-btn">Contact Us</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+
+        <div class="section-heading">
+            <span class="section-label">OUR SERVICES</span>
+            <h2>Healthcare Services for Everyone</h2>
+            <p>We are committed to supporting your health and wellbeing.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">✚</div>
+                <h3>General Checkups</h3>
+                <p>
+                    Regular health examinations to help you maintain
+                    your overall wellbeing.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">♡</div>
+                <h3>Medical Consultation</h3>
+                <p>
+                    Professional medical guidance and personalized
+                    healthcare consultations.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">▦</div>
+                <h3>Appointment Booking</h3>
+                <p>
+                    Easily manage your appointments and choose
+                    a suitable visit time.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Why Choose Us -->
+    <section class="why-us section">
+
+        <div class="why-content">
+
+            <span class="section-label">WHY CAREWELL?</span>
+
+            <h2>Your Health Deserves the Best Care</h2>
+
+            <p>
+                We focus on making healthcare simpler, more accessible,
+                and more comfortable for every patient.
+            </p>
+
+            <ul>
+                <li>Professional healthcare services</li>
+                <li>Patient-centered experience</li>
+                <li>Easy appointment management</li>
+                <li>Convenient access to medical information</li>
+            </ul>
+
+        </div>
+
+        <div class="why-image">
+            <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=900"
+                alt="Doctor providing healthcare">
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+
+        <div class="section-heading">
+            <span class="section-label">GET IN TOUCH</span>
+            <h2>We're Here to Help You</h2>
+            <p>Have questions? Get in touch with our clinic.</p>
+        </div>
+
+        <div class="contact-card">
+
+            <div>
+                <h3>Visit Our Clinic</h3>
+                <p>Contact our team for more information about our services.</p>
+            </div>
+
+            <a href="./html/information.html" class="primary-btn">
+                Clinic Information
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="#home" class="logo">Carewell<span>.</span></a>
+
+        <p>Your Health, Our Priority.</p>
+
+        <p class="copyright">
+            © 2026 Carewell Clinic. All rights reserved.
+        </p>
+
+    </footer>
+
+    <script src="./js/index.js"></script>
 
 </body>
 </html>

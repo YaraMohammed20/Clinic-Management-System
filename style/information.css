@@ -1,33 +1,18 @@
 
-/* ==============================
-   1. CSS VARIABLES
-================================ */
-
 :root {
-    --primary-color: #24799a;
-    --primary-hover: #1d6784;
-
-    --background-color: #f7f8fa;
-    --sidebar-color: #ffffff;
-    --card-color: #ffffff;
-
-    --text-color: #171e2e;
-    --secondary-text: #596579;
-    --muted-text: #8490a1;
-
-    --border-color: #e5e8ed;
-    --active-background: #f0f5f8;
-
-    --success-color: #23845b;
-
-    --sidebar-width: 165px;
-    --border-radius: 11px;
+    --primary: #247a98;
+    --primary-dark: #1c6883;
+    --background: #f7f8fa;
+    --white: #ffffff;
+    --text: #202938;
+    --muted: #7b8794;
+    --border: #e8edf1;
+    --light-blue: #f0f5f9;
+    --danger: #dc5353;
+    --success: #23845b;
+    --sidebar-width: 240px;
+    --border-radius: 12px;
 }
-
-
-/* ==============================
-   2. GENERAL STYLES
-================================ */
 
 * {
     margin: 0;
@@ -37,8 +22,8 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--background-color);
-    color: var(--text-color);
+    background: var(--background);
+    color: var(--text);
     font-size: 13px;
 }
 
@@ -54,81 +39,67 @@ label {
     cursor: pointer;
 }
 
+/* SIDEBAR */
+
 .dashboard {
     display: flex;
     min-height: 100vh;
 }
 
-
-/* ==============================
-   3. SIDEBAR
-================================ */
-
 .sidebar {
     width: var(--sidebar-width);
     min-width: var(--sidebar-width);
-    background-color: var(--sidebar-color);
-    border-right: 1px solid var(--border-color);
-
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 25px 18px;
     display: flex;
     flex-direction: column;
-
-    padding: 20px 11px;
+    z-index: 100;
+    transition: transform 0.3s ease;
 }
-
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 1px 9px;
-    margin-bottom: 22px;
-    width: fit-content;
-    color: var(--text-color);
+    gap: 10px;
+    padding: 0 9px;
+    margin-bottom: 32px;
+    color: var(--text);
     text-decoration: none;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 700;
 }
 
-.brand-mark {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--primary-color);
-    color: white;
-    border-radius: 10px;
-    font-size: 28px;
-}
+.brand-mark,
 .brand-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-
-    background-color: var(--primary-color);
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 8px;
+    background: var(--primary);
     color: white;
-
     display: flex;
-    align-items: center;
     justify-content: center;
-
-    font-size: 21px;
-    font-weight: bold;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 700;
 }
 
 .brand h2 {
-    font-size: 15px;
+    font-size: 20px;
     font-weight: 700;
 }
 
 .sidebar-heading {
-    font-size: 9px;
+    font-size: 10px;
+    color: var(--muted);
     font-weight: 600;
-    color: var(--secondary-text);
-
     padding: 0 9px;
-    margin-bottom: 17px;
+    margin-bottom: 20px;
 }
 
 .navigation {
@@ -138,128 +109,125 @@ label {
 }
 
 .nav-link {
+    text-decoration: none;
+    color: #495566;
+    padding: 11px 10px;
+    border-radius: 7px;
     display: flex;
     align-items: center;
     gap: 10px;
-
-    padding: 10px 10px;
-
-    color: var(--secondary-text);
-    text-decoration: none;
-
-    border-radius: 7px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
-
     transition: 0.2s;
 }
 
 .nav-link:hover {
-    background-color: var(--active-background);
+    background: var(--light-blue);
 }
 
 .nav-link.active {
-    background-color: var(--active-background);
-    color: var(--primary-color);
+    background: #edf3f8;
+    color: var(--primary);
     font-weight: 600;
 }
 
 .nav-icon {
-    font-size: 17px;
-    width: 15px;
+    width: 16px;
+    font-size: 16px;
     text-align: center;
 }
 
 .sidebar-bottom {
     margin-top: auto;
-    padding: 0 9px;
 }
 
 .clinic-details {
-    border-top: 1px solid var(--border-color);
-    padding-top: 19px;
-
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    margin-bottom: 20px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
 }
 
 .clinic-details strong {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .clinic-details span {
-    color: var(--secondary-text);
-    font-size: 9px;
+    font-size: 11px;
+    color: var(--muted);
 }
 
 .sign-out {
-    display: block;
-    margin-top: 25px;
-
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #667180;
     text-decoration: none;
-    color: var(--secondary-text);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .sign-out span {
-    margin-right: 7px;
-    font-size: 17px;
+    font-size: 16px;
 }
 
-
-/* ==============================
-   4. MAIN CONTENT
-================================ */
+/* MAIN CONTENT */
 
 .main-content {
     flex: 1;
     min-width: 0;
+    margin-left: var(--sidebar-width);
 }
 
 .topbar {
-    height: 61px;
-    background-color: white;
-
+    height: 80px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-
-    padding: 0 24px;
+    padding: 0 30px;
 }
 
 .breadcrumb {
-    color: var(--secondary-text);
-    font-size: 11px;
+    font-size: 13px;
+    color: #788391;
 }
 
 .breadcrumb span {
-    margin: 0 7px;
-    color: var(--muted-text);
+    margin: 0 10px;
+    color: #a4acb7;
 }
 
 .admin-info {
+    margin-left: auto;
     display: flex;
     flex-direction: column;
     gap: 5px;
 }
 
 .admin-info strong {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .admin-info span {
-    color: var(--secondary-text);
-    font-size: 9px;
+    font-size: 11px;
+    color: var(--muted);
 }
 
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    margin-right: 15px;
+    color: var(--text);
+}
 
-/* ==============================
-   5. PAGE HEADER
-================================ */
+/* PAGE CONTENT */
 
 .page-content {
-    padding: 24px;
+    padding: 30px;
 }
 
 .page-header {
@@ -267,87 +235,76 @@ label {
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-
     margin-bottom: 29px;
 }
 
 .page-header h1 {
-    font-size: 20px;
-    margin-bottom: 7px;
+    font-size: 25px;
+    margin-bottom: 8px;
 }
 
 .page-header p {
-    color: var(--secondary-text);
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .header-actions {
     display: flex;
-    gap: 13px;
+    gap: 12px;
 }
 
 .btn {
-    padding: 10px 17px;
+    padding: 12px 16px;
     border-radius: 6px;
-
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-
     transition: 0.2s;
 }
 
 .btn-discard {
-    background-color: white;
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
+    background: var(--white);
+    color: var(--text);
+    border: 1px solid var(--border);
 }
 
 .btn-discard:hover {
-    background-color: var(--background-color);
+    background: var(--background);
 }
 
 .btn-save {
-    background-color: var(--primary-color);
+    background: var(--primary);
     color: white;
-    border: 1px solid var(--primary-color);
-
+    border: 1px solid var(--primary);
     min-width: 120px;
 }
 
 .btn-save:hover {
-    background-color: var(--primary-hover);
+    background: var(--primary-dark);
 }
 
-
-/* ==============================
-   6. CONTENT GRID
-================================ */
+/* CONTENT GRID */
 
 .content-grid {
     display: grid;
     grid-template-columns: 0.72fr 1.28fr;
-    gap: 18px;
+    gap: 20px;
     align-items: stretch;
 }
 
 .card {
-    background-color: var(--card-color);
-    border: 1px solid var(--border-color);
+    background: var(--white);
+    border: 1px solid var(--border);
     border-radius: var(--border-radius);
-
-    padding: 18px 17px;
+    padding: 20px;
     min-width: 0;
 }
 
 .card h2 {
-    font-size: 15px;
+    font-size: 16px;
     margin-bottom: 25px;
 }
 
-
-/* ==============================
-   7. CLINIC IDENTITY
-================================ */
+/* CLINIC IDENTITY */
 
 .logo-section {
     display: flex;
@@ -360,19 +317,14 @@ label {
     width: 65px;
     height: 65px;
     min-width: 65px;
-
-    background-color: var(--primary-color);
+    background: var(--primary);
     color: white;
-
     border-radius: 14px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-size: 30px;
     font-weight: bold;
-
     overflow: hidden;
 }
 
@@ -391,23 +343,20 @@ label {
 .upload-btn {
     display: inline-block;
     padding: 9px 13px;
-
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--border);
     border-radius: 6px;
-
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
-
     transition: 0.2s;
 }
 
 .upload-btn:hover {
-    background-color: var(--background-color);
+    background: var(--background);
 }
 
 .upload-area p {
-    color: var(--secondary-text);
-    font-size: 9px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .form-group {
@@ -418,75 +367,66 @@ label {
 
 .form-group label {
     font-weight: 600;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .form-group input {
     width: 100%;
-    height: 34px;
-
-    border: 1px solid var(--border-color);
+    height: 40px;
+    border: 1px solid var(--border);
     border-radius: 6px;
-
-    padding: 0 10px;
+    padding: 0 12px;
     outline: none;
-
-    color: var(--secondary-text);
-    background-color: white;
-    font-size: 11px;
+    color: var(--text);
+    background: white;
+    font-size: 12px;
 }
 
 .form-group input:focus,
 .clinic-description:focus {
-    border-color: var(--primary-color);
+    border-color: var(--primary);
 }
 
 .clinic-description {
     width: 100%;
-    height: 65px;
-
+    height: 75px;
     margin-top: 16px;
-    padding: 10px 0;
-
-    border: none;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
     resize: vertical;
     outline: none;
-
-    color: var(--secondary-text);
-    background-color: transparent;
-
+    color: var(--text);
+    background: white;
     font-size: 12px;
 }
 
 .identity-divider {
     height: 1px;
-    background-color: var(--border-color);
-    margin: 16px 0 22px;
+    background: var(--border);
+    margin: 20px 0;
 }
 
 .visibility-section h3 {
-    font-size: 12px;
+    font-size: 13px;
     margin-bottom: 16px;
 }
 
 .visibility-section p {
-    color: var(--secondary-text);
-    font-size: 10px;
+    color: var(--muted);
+    font-size: 12px;
     line-height: 1.6;
 }
 
-
-/* ==============================
-   8. WORKING HOURS
-================================ */
+/* WORKING HOURS */
 
 .hours-header h2 {
     margin-bottom: 8px;
 }
 
 .hours-header p {
-    color: var(--secondary-text);
-    font-size: 10px;
+    color: var(--muted);
+    font-size: 12px;
     margin-bottom: 28px;
 }
 
@@ -504,7 +444,7 @@ label {
 }
 
 .hours-row label {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
 }
 
@@ -513,54 +453,56 @@ label {
 }
 
 .table-heading span {
-    font-size: 9px;
-    color: var(--secondary-text);
+    font-size: 11px;
+    color: var(--muted);
     font-weight: 600;
 }
 
 .hours-row select {
     width: 100%;
     min-width: 0;
-    height: 33px;
-
+    height: 40px;
     padding: 0 10px;
-
-    background-color: white;
-    border: 1px solid var(--border-color);
+    background: white;
+    border: 1px solid var(--border);
     border-radius: 6px;
-
-    color: var(--secondary-text);
-    font-size: 10px;
-
+    color: var(--text);
+    font-size: 11px;
     outline: none;
     cursor: pointer;
 }
 
 .hours-row select:focus {
-    border-color: var(--primary-color);
+    border-color: var(--primary);
 }
 
 .hours-row select:disabled {
-    background-color: white;
+    background: var(--background);
     cursor: not-allowed;
     opacity: 1;
 }
 
 .hours-note {
-    color: var(--secondary-text);
-    font-size: 9px;
-    margin-top: 46px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 40px;
 }
 
 .status-message {
     margin-top: 15px;
-    color: var(--success-color);
-    font-size: 12px;
+    color: var(--success);
+    font-size: 13px;
 }
 
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .content-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
 
 @media (max-width: 950px) {
-
     .content-grid {
         grid-template-columns: 1fr;
     }
@@ -579,50 +521,61 @@ label {
     }
 }
 
-@media (max-width: 650px) {
-
+@media (max-width: 900px) {
     .sidebar {
-        width: 60px;
-        min-width: 60px;
-        padding: 15px 7px;
+        transform: translateX(-100%);
     }
 
-    .brand {
-        padding: 0;
-        justify-content: center;
+    .sidebar.open {
+        transform: translateX(0);
     }
 
-    .brand h2,
-    .sidebar-heading,
-    .nav-link:not(.active),
-    .nav-link.active {
-        font-size: 0;
+    .main-content {
+        margin-left: 0;
     }
 
-    .nav-link {
-        justify-content: center;
-        padding: 10px 5px;
-    }
-
-    .nav-icon {
-        font-size: 18px;
-    }
-
-    .sidebar-bottom {
-        display: none;
-    }
-
-    .topbar {
-        padding: 0 12px;
+    .menu-toggle {
+        display: block;
     }
 
     .page-content {
-        padding: 17px 12px;
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 0 15px;
+        height: 65px;
+    }
+
+    .breadcrumb {
+        font-size: 11px;
+    }
+
+    .admin-info strong {
+        font-size: 10px;
+    }
+
+    .admin-info span {
+        font-size: 9px;
+    }
+
+    .page-content {
+        padding: 20px 12px;
     }
 
     .page-header {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .page-header h1 {
+        font-size: 21px;
+    }
+
+    .page-header p {
+        font-size: 11px;
     }
 
     .header-actions {
@@ -632,6 +585,7 @@ label {
     .btn {
         flex: 1;
         padding: 10px 7px;
+        font-size: 11px;
     }
 
     .card {
@@ -644,12 +598,12 @@ label {
     }
 
     .hours-row label {
-        font-size: 9px;
+        font-size: 10px;
     }
 
     .hours-row select {
         padding: 0 4px;
-        font-size: 9px;
+        font-size: 10px;
     }
 
     .hours-note {
@@ -658,7 +612,6 @@ label {
 }
 
 @media (max-width: 380px) {
-
     .breadcrumb {
         font-size: 9px;
     }
