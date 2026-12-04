@@ -37,7 +37,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             alert("Welcome back, " + patient.fullName + "!");
 
-                        window.location.href = "PatientPortal.html";
+            // Change this to your patient dashboard page
+            window.location.href = "PatientPortal.html";
         });
     }
 

@@ -1,8 +1,3 @@
-
-/* =========================
-   General
-========================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -26,10 +21,6 @@ body {
     color: var(--text-color);
     min-height: 100vh;
 }
-
-/* =========================
-   Main Layout
-========================= */
 
 .auth-layout {
     display: grid;
@@ -201,9 +192,6 @@ form input:focus {
     transform: scale(0.98);
 }
 
-/* =========================
-   Account Links
-========================= */
 .helper-text {
     color: var(--muted-text);
     text-align: center;

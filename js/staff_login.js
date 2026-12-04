@@ -22,9 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            alert(
-                "Your information is valid. Staff login will be available once the backend is connected."
-            );
+            // Change this to your patient dashboard page
+            window.location.href = "../html/doctor_dashboard.html";
         });
     }
 
