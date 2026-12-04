@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
     const dateGrid = document.getElementById("dateGrid");
     const timeGrid = document.getElementById("timeGrid");
@@ -19,20 +18,33 @@ document.addEventListener("DOMContentLoaded", function () {
         "11:00", "11:30", "12:00", "12:30"
     ];
 
-    const booked = ["09:00", "10:00", "10:30"];
+    const demoBooked = ["09:00", "10:00", "10:30"];
+
+    function getDoctorName() {
+        return doctorSelect.value.split(" · ")[0];
+    }
+
+    function getPatientName() {
+        return patientSelect.value.split(" · ")[0];
+    }
+
+    function getUnavailableTimes() {
+        if (!selectedDate) return demoBooked;
+
+        return demoBooked.concat(
+            getBookedTimes(getDoctorName(), toISODate(selectedDate))
+        );
+    }
 
     function updateSummary() {
-        const patient = patientSelect.value;
         const doctor = doctorSelect.value;
-
-        const doctorName = doctor.split(" · ")[0];
         const specialty = doctor.split(" · ")[1] || "";
 
         document.getElementById("summaryPatient").textContent =
-            patient.split(" · ")[0];
+            getPatientName();
 
         document.getElementById("summaryDoctor").textContent =
-            doctorName;
+            getDoctorName();
 
         document.querySelector(".doctor-preview small").textContent =
             specialty;
@@ -85,8 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
             button.addEventListener("click", function () {
                 selectedDate = date;
 
-                selectedDateInput.value =
-                    date.toISOString().slice(0, 10);
+                selectedDateInput.value = toISODate(date);
 
                 selectedTimeInput.value = "";
 
@@ -102,6 +113,12 @@ document.addEventListener("DOMContentLoaded", function () {
     function renderTimes() {
         timeGrid.innerHTML = "";
 
+        const unavailable = getUnavailableTimes();
+
+        if (unavailable.includes(selectedTimeInput.value)) {
+            selectedTimeInput.value = "";
+        }
+
         times.forEach(function (time) {
             const button = document.createElement("button");
 
@@ -109,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
             button.className = "time-option";
             button.textContent = time;
 
-            button.disabled = booked.includes(time);
+            button.disabled = unavailable.includes(time);
 
             if (selectedTimeInput.value === time) {
                 button.classList.add("selected");
@@ -137,7 +154,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     patientSelect.addEventListener("change", updateSummary);
-    doctorSelect.addEventListener("change", updateSummary);
+
+    doctorSelect.addEventListener("change", function () {
+        renderTimes();
+        updateSummary();
+    });
 
     form.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -147,39 +168,19 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const reservations =
-            JSON.parse(localStorage.getItem("carewellReservations")) || [];
-
-        const reservation = {
-            patient: patientSelect.value,
-            doctor: doctorSelect.value,
+        addReservation({
+            patient: getPatientName(),
+            doctor: getDoctorName(),
             date: selectedDateInput.value,
-            time: selectedTimeInput.value + " – " +
-                addThirtyMinutes(selectedTimeInput.value),
-            cost: doctorSelect.selectedOptions[0].dataset.cost
-        };
-
-        reservations.push(reservation);
-
-        localStorage.setItem(
-            "carewellReservations",
-            JSON.stringify(reservations)
-        );
+            start: selectedTimeInput.value,
+            cost: Number(doctorSelect.selectedOptions[0].dataset.cost),
+            source: "admin"
+        });
 
         alert("Reservation created successfully!");
 
         window.location.href = "admin_overview.html";
     });
-
-    function addThirtyMinutes(time) {
-        const parts = time.split(":").map(Number);
-
-        const total = parts[0] * 60 + parts[1] + 30;
-
-        return String(Math.floor(total / 60)).padStart(2, "0") +
-            ":" +
-            String(total % 60).padStart(2, "0");
-    }
 
     renderDates();
     renderTimes();

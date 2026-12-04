@@ -1,21 +1,22 @@
-
 document.addEventListener("DOMContentLoaded", function () {
-    const savedReservations =
-        JSON.parse(localStorage.getItem("carewellReservations")) || [];
+
+    const created = loadReservations().filter(function (reservation) {
+        return reservation.source;
+    });
 
     const table = document.getElementById("reservationsTable");
     const count = document.getElementById("reservationCount");
 
-    savedReservations.slice().reverse().forEach(function (reservation) {
+    created.slice().reverse().forEach(function (reservation) {
         const row = document.createElement("tr");
 
         const values = [
-            reservation.time,
-            reservation.patient.split(" · ")[0],
-            reservation.doctor.split(" · ")[0],
-            "Consultation",
+            reservation.start + " – " + reservation.end,
+            reservation.patient,
+            reservation.doctor,
+            reservation.visitType || "Consultation",
             reservation.cost + "$",
-            "Confirmed"
+            reservation.status
         ];
 
         values.forEach(function (value, index) {
@@ -36,8 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
         table.prepend(row);
     });
 
-    if (savedReservations.length) {
-        count.textContent =
-            Number(count.textContent) + savedReservations.length;
+    if (created.length) {
+        count.textContent = Number(count.textContent) + created.length;
     }
 });
