@@ -1,114 +1,183 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Carewell · Doctor dashboard</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../style/doctor_dashboard.css" />
-  </head>
-  <body>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../style/doctor_dashboard.css">
+</head>
+
+<body>
     <div class="app">
-      <aside class="sidebar">
-        <div class="brand"><i>+</i>Carewell</div>
-        <div class="nav-label">DOCTOR PORTAL</div>
-        <nav class="nav">
-          <a class="active" href="doctor_dashboard.html">My dashboard</a>
-          <a href="admin/admin_overview.html">Overview</a>
-          <!-- <a class="active" href="doctor_dashboard.html">Doctors</a> -->
-          <a href="patients.html">Patients</a>
-          <a href="admin/admin_reservation.html">Reservations</a>
-          <a href="information.html">Clinic information</a>
-        </nav>
-        <div class="side-foot">
-          <b>Carewell Clinic</b>
-          Mon–Fri · 08:00–18:00
-          <button class="signout" id="signout">Sign out</button>
-        </div>
-      </aside>
 
-      <header class="topbar">
-        <span>Workspace / Doctor</span>
-        <div class="who">Dr. Sarah Wilson<small>Cardiology</small></div>
-      </header>
-
-      <main>
-        <h1>Your day, at a glance</h1>
-        <p class="sub">Monday, 21 July 2025 · Carewell Clinic</p>
-
-        <div class="layout">
-          <div>
-            <div class="stats">
-              <div class="card stat"><span>Today’s reservations</span><b id="s-today"></b></div>
-              <div class="card stat"><span>This week</span><b id="s-week"></b></div>
-              <div class="card stat"><span>Next patient</span><b id="s-next"></b></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <i>+</i>
+                Carewell
             </div>
 
-            <section class="card">
-              <div class="plan-head">
-                <h2>Reservation plan</h2>
-                <div class="range">
-                  21–25 Jul 2025
-                  <button aria-label="Previous week">‹</button>
-                  <button aria-label="Next week">›</button>
-                </div>
-              </div>
-              <div class="cal" id="cal"></div>
-              <div id="detail" role="status"></div>
-              <p class="note">
-                Appointments are 30 minutes. Select a reservation to view its details.
-              </p>
-            </section>
-          </div>
+            <div class="nav-label">DOCTOR PORTAL</div>
 
-          <div>
-            <section class="card">
-              <div class="profile">
-                <div class="avatar">SW</div>
+            <nav class="nav">
+                <a class="active" href="doctor_dashboard.html">My dashboard</a>
+                <a href="admin/admin_overview.html">Overview</a>
+                <a href="patients.html">Patients</a>
+                <a href="admin/admin_reservation.html">Reservations</a>
+                <a href="information.html">Clinic information</a>
+            </nav>
+
+            <div class="side-foot">
+                <b>Carewell Clinic</b>
+                Mon–Fri · 08:00–18:00
+
+                <button class="signout" id="signout" type="button">
+                    Sign out
+                </button>
+            </div>
+        </aside>
+
+        <header class="topbar">
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle menu"
+                aria-expanded="false"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <span>Workspace / Doctor</span>
+
+            <div class="who">
+                Dr. Sarah Wilson
+                <small>Cardiology</small>
+            </div>
+        </header>
+
+        <main>
+            <h1>Your day, at a glance</h1>
+            <p class="sub">Monday, 21 July 2025 · Carewell Clinic</p>
+
+            <div class="layout">
+
                 <div>
-                  <b>Dr. Sarah Wilson</b>
-                  <div class="sub" style="margin: 0; font-size: 11px">
-                    Cardiology · #DR-001
-                  </div>
+                    <div class="stats">
+                        <div class="card stat">
+                            <span>Today’s reservations</span>
+                            <b id="s-today"></b>
+                        </div>
+
+                        <div class="card stat">
+                            <span>This week</span>
+                            <b id="s-week"></b>
+                        </div>
+
+                        <div class="card stat">
+                            <span>Next patient</span>
+                            <b id="s-next"></b>
+                        </div>
+                    </div>
+
+                    <section class="card">
+                        <div class="plan-head">
+                            <h2>Reservation plan</h2>
+
+                            <div class="range">
+                                21–25 Jul 2025
+                                <button type="button" aria-label="Previous week">‹</button>
+                                <button type="button" aria-label="Next week">›</button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-scroll">
+                            <div class="cal" id="cal"></div>
+                        </div>
+
+                        <div id="detail" role="status"></div>
+
+                        <p class="note">
+                            Appointments are 30 minutes. Select a reservation to view its details.
+                        </p>
+                    </section>
                 </div>
-              </div>
 
-              <h2>My details</h2>
-              <dl class="rows">
-                <dt>Birth date / age</dt><dd id="d-age"></dd>
-                <dt>Experience</dt><dd>12 years</dd>
-                <dt>Joined clinic</dt><dd>12 Mar 2020</dd>
-                <dt>Working hours</dt><dd>Mon–Fri · 09:00–16:00</dd>
-                <dt>Cost</dt><dd>$100</dd>
-              </dl>
+                <div class="right-column">
+                    <section class="card">
+                        <div class="profile">
+                            <div class="avatar">SW</div>
 
-              <h2 style="margin-top: 18px; font-size: 13px">About</h2>
-              <p class="sub" style="margin: 6px 0 0">
-                Board-certified cardiologist focused on preventive heart health and
-                compassionate, personalized care.
-              </p>
-            </section>
+                            <div>
+                                <b>Dr. Sarah Wilson</b>
+                                <div class="profile-sub">
+                                    Cardiology · #DR-001
+                                </div>
+                            </div>
+                        </div>
 
-            <section class="card clinic">
-              <h2>Carewell Clinic</h2>
-              <small>Clinic information</small>
-              <table>
-                <tr><td>Monday–Friday</td><td>08:00–18:00</td></tr>
-                <tr><td>Saturday</td><td>09:00–13:00</td></tr>
-                <tr><td>Sunday</td><td>Closed</td></tr>
-              </table>
-              <small>Your schedule is visible only to you and clinic administrators.</small>
-            </section>
-          </div>
-        </div>
-      </main>
+                        <h2>My details</h2>
+
+                        <dl class="rows">
+                            <dt>Birth date / age</dt>
+                            <dd id="d-age"></dd>
+
+                            <dt>Experience</dt>
+                            <dd>12 years</dd>
+
+                            <dt>Joined clinic</dt>
+                            <dd>12 Mar 2020</dd>
+
+                            <dt>Working hours</dt>
+                            <dd>Mon–Fri · 09:00–16:00</dd>
+
+                            <dt>Cost</dt>
+                            <dd>$100</dd>
+                        </dl>
+
+                        <h2 class="about-title">About</h2>
+
+                        <p class="about">
+                            Board-certified cardiologist focused on preventive heart health and compassionate, personalized care.
+                        </p>
+                    </section>
+
+                    <section class="card clinic">
+                        <h2>Carewell Clinic</h2>
+                        <small>Clinic information</small>
+
+                        <table>
+                            <tr>
+                                <td>Monday–Friday</td>
+                                <td>08:00–18:00</td>
+                            </tr>
+                            <tr>
+                                <td>Saturday</td>
+                                <td>09:00–13:00</td>
+                            </tr>
+                            <tr>
+                                <td>Sunday</td>
+                                <td>Closed</td>
+                            </tr>
+                        </table>
+
+                        <small>
+                            Your schedule is visible only to you and clinic administrators.
+                        </small>
+                    </section>
+                </div>
+
+            </div>
+        </main>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
+
     <script src="../js/doctor_dashboard.js"></script>
-  </body>
+</body>
 </html>

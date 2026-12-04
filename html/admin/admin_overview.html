@@ -1,15 +1,24 @@
 
+<
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Admin Overview | Carewell</title>
+
     <link rel="stylesheet" href="../../style/admin/admin_overview.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
+
     <div class="app-shell">
-        <aside class="sidebar">
+
+        <aside class="sidebar" id="sidebar">
+
             <a class="brand" href="admin_overview.html">
                 <span class="brand-icon">+</span>
                 <strong>Carewell</strong>
@@ -18,11 +27,11 @@
             <p class="side-label">CLINIC MANAGEMENT</p>
 
             <nav class="side-nav">
-                <a class="active" href="admin_overview.html"><span>▦</span>Overview</a>
-                <a href="../doctor_dashboard.html"><span>♧</span>Doctors</a>
-                <a href="../PatientPortal.html"><span>♙</span>Patients</a>
-                <a href="admin_reservation.html"><span>▣</span>Reservations</a>
-                <a href="../information.html"><span>ⓘ</span>Clinic information</a>
+                <a class="active" href="admin_overview.html">Overview</a>
+                <a href="../doctor_dashboard.html">Doctors</a>
+                <a href="../PatientPortal.html">Patients</a>
+                <a href="admin_reservation.html">Reservations</a>
+                <a href="../information.html">Clinic information</a>
             </nav>
 
             <div class="sidebar-bottom">
@@ -30,29 +39,49 @@
                 <small>Mon–Fri · 08:00–18:00</small>
                 <a href="../staff_login.html" class="sign-out">⇥ &nbsp; Sign out</a>
             </div>
+
         </aside>
 
         <main class="main-area">
+
             <header class="topbar">
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
                 <div class="breadcrumb">Workspace / Admin</div>
+
                 <div class="profile">
                     <strong>Alex Morgan</strong>
                     <small>Administrator</small>
                 </div>
+
             </header>
 
             <section class="page-content">
+
                 <div class="welcome-row">
+
                     <div>
                         <h1>Good morning, Alex</h1>
                         <p>Here's what's happening at Carewell Clinic today.</p>
                     </div>
+
                     <a class="primary-button" href="admin_reservation.html">
                         + Create reservation
                     </a>
+
                 </div>
 
                 <div class="stats-grid">
+
                     <article class="stat-card">
                         <span>Today's reservations</span>
                         <strong id="reservationCount">24</strong>
@@ -70,12 +99,15 @@
                         <strong>248</strong>
                         <small>&nbsp;</small>
                     </article>
+
                 </div>
 
                 <section class="reservations-section">
+
                     <h2>Reservations:</h2>
 
                     <div class="table-wrap">
+
                         <table>
                             <thead>
                                 <tr>
@@ -89,6 +121,7 @@
                             </thead>
 
                             <tbody id="reservationsTable">
+
                                 <tr>
                                     <td>09:00 – 09:30</td>
                                     <td>Olivia Martin</td>
@@ -124,25 +157,35 @@
                                     <td>100$</td>
                                     <td><span class="status">Confirmed</span></td>
                                 </tr>
+
                             </tbody>
                         </table>
+
                     </div>
+
                 </section>
 
                 <div class="clinic-notice">
+
                     <span class="notice-icon">ⓘ</span>
+
                     <div>
                         <strong>Carewell Clinic is open today</strong>
                         <small>08:00–18:00 · 8 doctors on duty</small>
                     </div>
+
                     <a href="../information.html">Clinic information →</a>
+
                 </div>
+
             </section>
+
         </main>
+
     </div>
 
-<script src="../../js/shared.js"></script>
-<script src="../../js/admin/admin_overview.js"></script>
+    <script src="../../js/shared.js"></script>
+    <script src="../../js/admin/admin_overview.js"></script>
 
 </body>
 </html>

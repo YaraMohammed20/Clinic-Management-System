@@ -185,24 +185,52 @@ button {
     color: var(--muted);
     font-size: 12px;
 }
-.primary-btn {
-    background: var(--primary);
-    color: var(--white);
-    border: none;
-    border-radius: 7px;
-    padding: 12px 17px;
-    font-size: 12px;
-    font-weight: 600;
-    transition: .2s;
+
+
+a.primary-btn.book-btn,
+a#bookVisitBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+
+    width: fit-content;
+    min-height: 42px;
+    padding: 12px 20px !important;
+
+    background: #287b94 !important;
+    color: #ffffff !important;
+
+    border: none !important;
+    border-radius: 7px !important;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+
+    box-shadow: none !important;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
-.primary-btn:hover {
-    background: var(--primary-dark);
+
+a.primary-btn.book-btn:hover,
+a#bookVisitBtn:hover {
+    background: #226b81 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
 }
-.book-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+
+a.primary-btn.book-btn i,
+a#bookVisitBtn i {
+    display: inline-block;
+    font-size: 13px;
+    line-height: 1;
 }
+
 .dashboard-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.8fr) minmax(260px, .95fr);
@@ -439,7 +467,39 @@ button {
     padding: 25px;
     animation: modalAppear .2s ease;
 }
+.modal-submit {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 12px 20px;
 
+    background: var(--primary);
+    color: var(--white);
+
+    border: none;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.modal-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.modal-submit:active {
+    transform: translateY(0);
+}
+
+.modal-submit:focus-visible {
+    outline: 3px solid var(--primary-light);
+    outline-offset: 2px;
+}
 @keyframes modalAppear {
     from {
         opacity: 0;
