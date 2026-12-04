@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
     const loginForm = document.getElementById("patientLoginForm");
     const forgotPassword = document.getElementById("forgotPassword");
@@ -38,8 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             alert("Welcome back, " + patient.fullName + "!");
 
-            // Change this to your patient dashboard page
-            // window.location.href = "patient_dashboard.html";
+                        window.location.href = "PatientPortal.html";
         });
     }
 
