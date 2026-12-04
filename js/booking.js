@@ -1,37 +1,30 @@
+const PATIENT_NAME = "Olivia Martin";
+
 const doctors = {
     sarah: {
         name: "Dr. Sarah Wilson",
         specialty: "Cardiology",
         experience: "12 years experience",
-        price: "100$",
+        cost: 100,
         image: "https://randomuser.me/api/portraits/women/44.jpg",
         hours: "Working hours: Mon-Fri, 09:00-16:00 · 30-minute visits"
     },
 
     james: {
-        name: "Dr. James Miller",
+        name: "Dr. James Carter",
         specialty: "Dermatology",
         experience: "8 years experience",
-        price: "80$",
+        cost: 120,
         image: "https://randomuser.me/api/portraits/men/32.jpg",
         hours: "Working hours: Mon-Fri, 09:00-16:00 · 30-minute visits"
     },
 
     emily: {
-        name: "Dr. Emily Clark",
+        name: "Dr. Emily Chen",
         specialty: "Pediatrics",
         experience: "10 years experience",
-        price: "90$",
+        cost: 90,
         image: "https://randomuser.me/api/portraits/women/68.jpg",
-        hours: "Working hours: Mon-Fri, 09:00-16:00 · 30-minute visits"
-    },
-
-    david: {
-        name: "Dr. David Brown",
-        specialty: "Neurology",
-        experience: "15 years experience",
-        price: "120$",
-        image: "https://randomuser.me/api/portraits/men/75.jpg",
         hours: "Working hours: Mon-Fri, 09:00-16:00 · 30-minute visits"
     }
 };
@@ -178,7 +171,11 @@ function renderTimeSlots() {
 
     const doctorId = doctorSelect.value;
 
-    const unavailable = bookedSlots[doctorId] || [];
+        const doctor = doctors[doctorId];
+
+    const unavailable = (bookedSlots[doctorId] || []).concat(
+        getBookedTimes(doctor.name, toISODate(selectedDate))
+    );
 
     timeSlots.forEach(time => {
 
@@ -224,7 +221,7 @@ function updateSummary() {
 
     doctorImage.src = doctor.image;
 
-    doctorPrice.textContent = doctor.price;
+    doctorPrice.textContent = doctor.cost + "$";
 
     workingHours.textContent = doctor.hours;
 
@@ -238,17 +235,7 @@ function updateSummary() {
 }
 
 function getEndTime(time) {
-    const [hours, minutes] = time.split(":").map(Number);
-
-    const date = new Date();
-
-    date.setHours(hours, minutes + 30);
-
-    return date.toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-    });
+    return addMinutes(time, 30);
 }
 
 doctorSelect.addEventListener("change", function () {
@@ -290,6 +277,16 @@ confirmBtn.addEventListener("click", function () {
     }
 
     const doctor = doctors[doctorSelect.value];
+
+        addReservation({
+        patient: PATIENT_NAME,
+        doctor: doctor.name,
+        date: toISODate(selectedDate),
+        start: selectedTime,
+        cost: doctor.cost,
+        source: "patient"
+    });
+
     confirmationMessage.textContent =
         "Your appointment with " +
         doctor.name +
@@ -300,6 +297,10 @@ confirmBtn.addEventListener("click", function () {
         " has been confirmed.";
     confirmationModal.classList.add("show");
     document.getElementById("step3").classList.add("active");
+
+    selectedTime = null;
+    renderTimeSlots();
+    updateSummary();
 });
 
 closeModalBtn.addEventListener("click", function () {

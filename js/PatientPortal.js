@@ -74,9 +74,11 @@ const signOutBtn = document.getElementById("signOutBtn");
 
 signOutBtn.addEventListener("click", function (event) {
     event.preventDefault();
+
     const confirmSignOut = confirm("Are you sure you want to sign out?");
 
     if (confirmSignOut) {
-        alert("Sign out functionality will be connected later.");
+        localStorage.removeItem("loggedInPatient");
+        window.location.href = "patient_login.html";
     }
 });
