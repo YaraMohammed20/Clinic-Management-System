@@ -1,15 +1,15 @@
 const STORAGE_KEY = "carewell-patients";
 
 const defaultPatients=[
-    {
-        id: "PT-1024",
-        name: "Olivia Martin",
-        birthDate: "1994-05-14",
-        joinDate: "2024-02-12",
+        {
+        id: "PT-1025",
+        name: "Noah Anderson",
+        birthDate: "1988-09-05",
+        joinDate: "2023-01-15",
         nextVisit: "2025-07-21",
-        nextVisitTime: "08:00",
-        visits: 8,
-        photo: "https://i.pravatar.cc/150?img=12"
+        nextVisitTime: "09:30",
+        visits: 5,
+        photo: "https://i.pravatar.cc/150?img=33"
     },
 
     {
@@ -115,7 +115,7 @@ function calculateAge(birthDate){
     return age;
 }
 
-function formDate(dateString) {
+function formaDate(dateString) {
 
     if (!dateString) return "-";
 
@@ -200,7 +200,7 @@ if (tableBody) {
                     <div class="actions">
 
                         <a
-                            href="edit-patient.html?id=${patient.id}"
+                            href="Patient_record.html?id=${patient.id}"
                             class="action-link"
                         >
                             View

@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
     const loginForm = document.getElementById("patientLoginForm");
     const forgotPassword = document.getElementById("forgotPassword");

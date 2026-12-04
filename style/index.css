@@ -319,6 +319,7 @@ a {
 
 .contact-card {
     max-width: 900px;
+    text-align: center;
     margin: auto;
     padding: 35px;
     background: var(--light-background);
@@ -326,7 +327,7 @@ a {
     border-radius: 12px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 25px;
 }
 

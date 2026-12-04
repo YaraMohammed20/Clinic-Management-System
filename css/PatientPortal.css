@@ -467,7 +467,39 @@ a#bookVisitBtn i {
     padding: 25px;
     animation: modalAppear .2s ease;
 }
+.modal-submit {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 12px 20px;
 
+    background: var(--primary);
+    color: var(--white);
+
+    border: none;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.modal-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.modal-submit:active {
+    transform: translateY(0);
+}
+
+.modal-submit:focus-visible {
+    outline: 3px solid var(--primary-light);
+    outline-offset: 2px;
+}
 @keyframes modalAppear {
     from {
         opacity: 0;

@@ -63,11 +63,11 @@ h3 {
     margin: 0 0 20px;
 }
 
-/* ---------- Shell ---------- */
+/* ---------- Main Layout ---------- */
 
 .app {
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 220px minmax(0, 1fr);
     grid-template-rows: 56px 1fr;
     min-height: 100vh;
     width: 100%;
@@ -145,6 +145,7 @@ h3 {
 }
 
 .signout {
+    display: block;
     background: none;
     border: 0;
     padding: 12px 0 0;
@@ -157,7 +158,10 @@ h3 {
     color: var(--primary);
 }
 
+/* ---------- Topbar ---------- */
+
 .topbar {
+    grid-column: 2;
     background: var(--surface);
     border-bottom: 1px solid var(--line);
     display: flex;
@@ -165,6 +169,7 @@ h3 {
     align-items: center;
     padding: 0 24px;
     color: var(--muted);
+    min-width: 0;
 }
 
 .who {
@@ -180,8 +185,22 @@ h3 {
     font-size: 11px;
 }
 
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 6px;
+}
+
+/* ---------- Main Content ---------- */
+
 main {
+    grid-column: 2;
     padding: 24px;
+    min-width: 0;
     overflow: auto;
 }
 
@@ -190,20 +209,25 @@ main {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 20px;
+    min-width: 0;
 }
 
 /* ---------- Layout and Stats ---------- */
 
 .layout {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     gap: 16px;
     align-items: start;
 }
 
+.right-column {
+    min-width: 0;
+}
+
 .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 16px;
 }
@@ -231,6 +255,7 @@ main {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
+    gap: 12px;
 }
 
 .range {
@@ -241,6 +266,7 @@ main {
     border-radius: 8px;
     padding: 8px 12px;
     background: var(--surface);
+    white-space: nowrap;
 }
 
 .range button {
@@ -255,9 +281,15 @@ main {
     color: var(--primary-hover);
 }
 
+.calendar-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
 .cal {
     display: grid;
-    grid-template-columns: 44px repeat(5, 1fr);
+    grid-template-columns: 44px repeat(5, minmax(0, 1fr));
+    min-width: 580px;
 }
 
 .dh {
@@ -330,6 +362,12 @@ main {
     background: var(--primary-soft);
 }
 
+.note {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 14px 0 0;
+}
+
 /* ---------- Profile and Clinic ---------- */
 
 .profile {
@@ -347,6 +385,7 @@ main {
 .avatar {
     width: 42px;
     height: 42px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: var(--primary-soft);
     color: var(--primary);
@@ -358,7 +397,7 @@ main {
 .rows {
     margin: 12px 0 0;
     display: grid;
-    grid-template-columns: 90px 1fr;
+    grid-template-columns: 90px minmax(0, 1fr);
     gap: 12px 8px;
     font-size: 12px;
 }
@@ -371,6 +410,12 @@ main {
     margin: 0;
     font-weight: 600;
     color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.about-title {
+    margin-top: 18px;
+    font-size: 13px;
 }
 
 .about {
@@ -387,6 +432,7 @@ main {
 .clinic table {
     font-size: 12px;
     margin: 10px 0;
+    width: 100%;
 }
 
 .clinic td {
@@ -412,6 +458,7 @@ main {
     transition: 0.2s;
     pointer-events: none;
     box-shadow: 0 4px 12px rgba(23, 32, 51, 0.12);
+    z-index: 2000;
 }
 
 .toast.show {
@@ -421,46 +468,173 @@ main {
 
 /* ---------- Responsive ---------- */
 
+@media (max-width: 1100px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr) 250px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 12px;
+    }
+}
+
 @media (max-width: 900px) {
     .app {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 56px 1fr;
     }
 
     .sidebar {
+        position: fixed;
+        top: 0;
+        left: -240px;
+        width: 220px;
+        height: 100vh;
+        z-index: 1000;
         grid-row: auto;
+        border-right: 1px solid var(--line);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: left 0.3s ease;
+        overflow-y: auto;
     }
 
-    .side-foot {
-        display: none;
+    .sidebar.open {
+        left: 0;
+    }
+
+    .topbar {
+        grid-column: 1;
+        width: 100%;
+        min-width: 0;
+        padding: 0 20px;
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .menu-toggle {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .topbar > span {
+        margin-right: auto;
+    }
+
+    main {
+        grid-column: 1;
+        width: 100%;
+        min-width: 0;
+        padding: 20px;
+        overflow-x: hidden;
     }
 
     .layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
     }
 
-    .cal {
-        overflow-x: auto;
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 600px) {
-    main {
-        padding: 16px;
+    .topbar {
+        padding: 0 14px;
+        gap: 8px;
     }
 
-    .topbar {
-        padding: 12px 16px;
+    .topbar > span {
+        font-size: 12px;
+    }
+
+    .who {
+        font-size: 12px;
+    }
+
+    .who small {
+        font-size: 10px;
+    }
+
+    main {
+        padding: 16px 12px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .sub {
+        font-size: 12px;
     }
 
     .stats {
         grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 14px;
+    }
+
+    .stat b {
+        font-size: 20px;
+    }
+
+    .card {
+        padding: 15px;
+        border-radius: 10px;
     }
 
     .plan-head {
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
+    }
+
+    .range {
+        max-width: 100%;
+        font-size: 11px;
+        gap: 8px;
+    }
+
+    .rows {
+        grid-template-columns: 80px minmax(0, 1fr);
+        gap: 10px 8px;
+    }
+
+    .profile {
+        flex-wrap: wrap;
+    }
+
+    .clinic {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 380px) {
+    main {
+        padding: 12px 9px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .topbar {
+        padding: 0 10px;
+    }
+
+    .topbar > span {
+        font-size: 11px;
+    }
+
+    .who {
+        font-size: 11px;
     }
 }
 

@@ -108,17 +108,37 @@ for (let i = 7; i <= 32; i++) {
     });
 }
 
-let reservations = JSON.parse(
-    localStorage.getItem("carewellReservations")
+let reservations;
+
+try {
+    reservations = JSON.parse(localStorage.getItem("carewellReservations"));
+} catch (error) {
+    reservations = null;
+}
+
+if (!Array.isArray(reservations)) {
+    reservations = [];
+}
+
+reservations = reservations.filter(
+    item => item && item.id && item.start && item.end && item.status
 );
 
-if (!reservations) {
+if (!localStorage.getItem("carewellSeeded")) {
     reservations = [
+        ...reservations,
         ...initialReservations,
         ...extraReservations
     ];
-    saveData();
+    localStorage.setItem("carewellSeeded", "1");
 }
+
+const seenIds = new Set();
+reservations = reservations.filter(
+    item => !seenIds.has(item.id) && seenIds.add(item.id)
+);
+
+saveData();
 
 function saveData() {
     localStorage.setItem(
@@ -272,7 +292,7 @@ function renderTable() {
             <td>
                 ${formatDate(reservation.date)}
                 · ${reservation.start}
-                : ${reservation.end}
+                : - ${reservation.end}
             </td>
 
             <td>
